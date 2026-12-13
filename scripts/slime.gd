@@ -5,11 +5,15 @@ const SPEED: int = 100
 
 const KNOCKBACKFORCE: int = 100
 
+var strenght : int = 30
 var health: int = 100
 var target = null
+var target_in_range: bool = false
+
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 @onready var takedamage_sound: AudioStreamPlayer2D = $takedamage
 @onready var health_bar: Node2D = $health_bar
+@onready var attack_timer: Timer = $AttackTimer
 
 
 
@@ -69,3 +73,20 @@ func _on_area_2d_body_exited(body: Node2D) -> void:
 	if body.name == "Player" and is_alive:
 		target = null
 		animated_sprite_2d.play("idle")
+
+
+func _on_hitbox_body_entered(body: Node2D) -> void:
+	if body.name == "Player":
+		target_in_range = true
+		body.take_damage(strenght)
+		attack_timer.start()
+
+func _on_hitbox_body_exited(body: Node2D) -> void:
+	if body.name == "Player":
+		target_in_range = false
+		attack_timer.stop()
+
+
+func _on_attack_timer_timeout() -> void:
+	if target and target_in_range:
+		target.take_damage(strenght)

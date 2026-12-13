@@ -1,21 +1,27 @@
 extends CharacterBody2D
 
 
-const SPEED = 700.0
+const SPEED = 800.0
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 @onready var swingsword: AudioStreamPlayer2D = $swingsword
 @onready var hitbox: Area2D = $hitbox
+@onready var take_damage_sound: AudioStreamPlayer2D = $take_damage
+@onready var damage_cooldown: Timer = $DamageCooldown
 
 var last_direction: Vector2 = Vector2.RIGHT
 var is_atacking : bool = false
 var hitbox_offset: Vector2
+var max_health:int 
+var health: int 
 var strenght: int = 50
 
 
 func _ready()-> void:
 	hitbox_offset = hitbox.position
-
-
+	
+	health = PlayerStats.health
+	max_health = PlayerStats.max_health
+	
 
 func _physics_process(_delta: float) -> void:
 	
@@ -95,3 +101,14 @@ func _on_hitbox_body_entered(body: Node2D) -> void:
 	if is_atacking and body.name.begins_with("slime"):
 		body.take_damage(strenght, position)
 	
+
+func take_damage(amounth: int)-> void:
+	if damage_cooldown.time_left > 0:
+		return 
+	take_damage_sound.play()
+	health -= amounth
+	PlayerStats.health = health
+	print (health)
+	
+	# player invincibil 0.5 secunde
+	damage_cooldown.start()

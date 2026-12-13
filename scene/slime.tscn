@@ -1,4 +1,4 @@
-[gd_scene load_steps=28 format=3 uid="uid://8utnfo1gxh4i"]
+[gd_scene load_steps=29 format=3 uid="uid://8utnfo1gxh4i"]
 
 [ext_resource type="Script" path="res://scripts/slime.gd" id="1_qfxjg"]
 [ext_resource type="Texture2D" uid="uid://cgejjwc3hd2vc" path="res://asets/images/slime/Slime_Green.png" id="2_7wly8"]
@@ -169,6 +169,9 @@ size = Vector2(40, 30)
 [sub_resource type="CircleShape2D" id="CircleShape2D_d8k7c"]
 radius = 311.708
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7ppcd"]
+size = Vector2(44, 36)
+
 [node name="slime" type="CharacterBody2D"]
 collision_layer = 2
 collision_mask = 0
@@ -196,5 +199,15 @@ pitch_scale = 1.25
 [node name="health_bar" parent="." instance=ExtResource("4_iom6y")]
 position = Vector2(-17, 16)
 
+[node name="hitbox" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="hitbox"]
+shape = SubResource("RectangleShape2D_7ppcd")
+
+[node name="AttackTimer" type="Timer" parent="."]
+
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
 [connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]
+[connection signal="body_entered" from="hitbox" to="." method="_on_hitbox_body_entered"]
+[connection signal="body_exited" from="hitbox" to="." method="_on_hitbox_body_exited"]
+[connection signal="timeout" from="AttackTimer" to="." method="_on_attack_timer_timeout"]

@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://roan5gc7uin8"
+path="res://.godot/imported/530444__mellau__whoosh-short-4 (1).wav-f7284274cbe7cf3a53d1133df3919334.sample"
+
+[deps]
+
+source_file="res://asets/images/sounds/530444__mellau__whoosh-short-4 (1).wav"
+dest_files=["res://.godot/imported/530444__mellau__whoosh-short-4 (1).wav-f7284274cbe7cf3a53d1133df3919334.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=0

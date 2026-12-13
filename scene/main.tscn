@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://bqpeyevignbsc"]
+
+[ext_resource type="PackedScene" uid="uid://ur0vorsdy104" path="res://scene/levels/levelroot.tscn" id="3_5kap5"]
+
+[node name="main" type="Node2D"]
+
+[node name="levelroot" parent="." instance=ExtResource("3_5kap5")]
+position = Vector2(8, 4)

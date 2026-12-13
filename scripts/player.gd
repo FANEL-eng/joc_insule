@@ -1,5 +1,6 @@
 extends CharacterBody2D
 
+signal health_changed(new_health: int)
 signal died
 
 const SPEED = 800.0
@@ -112,7 +113,7 @@ func take_damage(amounth: int) -> void:
 		take_damage_sound.play()
 		health -= amounth
 		PlayerStats.health = health
-		print(health)
+		emit_signal("health_changed", health)
 		if health <= 0:
 			die()
 		

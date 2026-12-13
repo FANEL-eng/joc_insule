@@ -25,6 +25,7 @@ func _load_level(level_number: int) -> void:
 func _setup_level(level_root: Node) -> void:
 	# conecteaza player
 	var player = level_root.get_node("Player")
+	$HUD.set_player(player)
 	player.died.connect(on_player_died)
 	
 	var exit = level_root.get_node_or_null("Exit")

@@ -423,7 +423,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wgb5y"]
-size = Vector2(10, 7)
+size = Vector2(7.75, 6.25)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bh6aw"]
 size = Vector2(18.25, 20)
@@ -438,7 +438,7 @@ sprite_frames = SubResource("SpriteFrames_k2s2u")
 animation = &"death"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0, 3.5)
+position = Vector2(0.125, 3.375)
 shape = SubResource("RectangleShape2D_wgb5y")
 
 [node name="swingsword" type="AudioStreamPlayer2D" parent="."]
@@ -446,7 +446,7 @@ stream = ExtResource("3_t8rt7")
 pitch_scale = 3.0
 
 [node name="hitbox" type="Area2D" parent="."]
-position = Vector2(7.5, -0.75)
+position = Vector2(9, 0)
 collision_mask = 2
 metadata/_edit_group_ = true
 
@@ -455,7 +455,7 @@ position = Vector2(-0.875, 0)
 shape = SubResource("RectangleShape2D_bh6aw")
 
 [node name="Camera2D" type="Camera2D" parent="."]
-zoom = Vector2(0.4, 0.4)
+zoom = Vector2(0.3, 0.3)
 
 [node name="take_damage" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("4_f3xlu")

@@ -1,9 +1,40 @@
-[gd_scene load_steps=2 format=3 uid="uid://h4u2n8dc1exy"]
+[gd_scene load_steps=3 format=3 uid="uid://h4u2n8dc1exy"]
 
 [ext_resource type="Script" path="res://scripts/hud.gd" id="1_u1g6w"]
+[ext_resource type="Texture2D" uid="uid://b7ulnhgoucxav" path="res://asets/images/UI/ful_heart.png" id="2_ah0sg"]
 
 [node name="HUD" type="CanvasLayer"]
 script = ExtResource("1_u1g6w")
+
+[node name="hearts" type="BoxContainer" parent="."]
+offset_right = 102.0
+offset_bottom = 16.0
+scale = Vector2(3, 3)
+
+[node name="heart1" type="TextureRect" parent="hearts"]
+layout_mode = 2
+texture = ExtResource("2_ah0sg")
+stretch_mode = 2
+
+[node name="heart2" type="TextureRect" parent="hearts"]
+layout_mode = 2
+texture = ExtResource("2_ah0sg")
+stretch_mode = 2
+
+[node name="heart3" type="TextureRect" parent="hearts"]
+layout_mode = 2
+texture = ExtResource("2_ah0sg")
+stretch_mode = 2
+
+[node name="heart4" type="TextureRect" parent="hearts"]
+layout_mode = 2
+texture = ExtResource("2_ah0sg")
+stretch_mode = 2
+
+[node name="heart5" type="TextureRect" parent="hearts"]
+layout_mode = 2
+texture = ExtResource("2_ah0sg")
+stretch_mode = 2
 
 [node name="FadeOverlay" type="ColorRect" parent="."]
 modulate = Color(1, 1, 1, 0)

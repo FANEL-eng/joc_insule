@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3 uid="uid://d1hiu85rprg6e"]
+
+[ext_resource type="Texture2D" uid="uid://ctnk01ch63ri2" path="res://asets/images/UI/LifeBarMiniUnder.png" id="1_ej3m0"]
+[ext_resource type="Texture2D" uid="uid://bmmwvp1xj7no4" path="res://asets/images/UI/LifeBarMiniProgress.png" id="2_y3xfs"]
+
+[node name="player_health" type="Node2D"]
+
+[node name="heal_under2" type="Sprite2D" parent="."]
+texture = ExtResource("1_ej3m0")
+centered = false
+
+[node name="healplayer" type="Sprite2D" parent="."]
+scale = Vector2(3, 3)
+texture = ExtResource("2_y3xfs")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 18, 4)

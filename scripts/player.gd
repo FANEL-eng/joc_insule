@@ -1,5 +1,6 @@
 extends CharacterBody2D
 
+signal died
 
 const SPEED = 800.0
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
@@ -8,6 +9,7 @@ const SPEED = 800.0
 @onready var take_damage_sound: AudioStreamPlayer2D = $take_damage
 @onready var damage_cooldown: Timer = $DamageCooldown
 
+var alive : bool = true
 var last_direction: Vector2 = Vector2.RIGHT
 var is_atacking : bool = false
 var hitbox_offset: Vector2
@@ -24,20 +26,21 @@ func _ready()-> void:
 	
 
 func _physics_process(_delta: float) -> void:
-	
-	# opreste hitbox pana un atac este pornit 
+	# opreste hitbox pana un atac este pornit
 	hitbox.monitoring = false
-	
-	if Input.is_action_just_pressed("atack") and not is_atacking:
-		atack()
-	
-	if is_atacking:
-		velocity= Vector2.ZERO
-		return 
-	
-	proces_mowement()
-	move_and_slide()
-	process_animation()
+
+	if alive:
+		if Input.is_action_just_pressed("atack") and not is_atacking:
+			atack()
+
+		# Skip movement if attacking
+		if is_atacking:
+			velocity = Vector2.ZERO
+			return
+
+		proces_mowement()
+		process_animation()
+		move_and_slide()
 
 func proces_mowement()->void:
 	var direction := Input.get_vector("left","right","up","down")
@@ -102,13 +105,22 @@ func _on_hitbox_body_entered(body: Node2D) -> void:
 		body.take_damage(strenght, position)
 	
 
-func take_damage(amounth: int)-> void:
-	if damage_cooldown.time_left > 0:
-		return 
-	take_damage_sound.play()
-	health -= amounth
-	PlayerStats.health = health
-	print (health)
-	
-	# player invincibil 0.5 secunde
-	damage_cooldown.start()
+func take_damage(amounth: int) -> void:
+	if alive:
+		if damage_cooldown.time_left > 0:
+			return
+		take_damage_sound.play()
+		health -= amounth
+		PlayerStats.health = health
+		print(health)
+		if health <= 0:
+			die()
+		
+		# player invincibil 0.5 secunde
+		damage_cooldown.start()
+
+func die() -> void:
+	animated_sprite_2d.play("death")
+	alive = false
+	await animated_sprite_2d.animation_finished
+	died.emit()

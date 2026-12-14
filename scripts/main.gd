@@ -6,6 +6,7 @@ var level: int = 1
 var current_level_root: Node = null
 
 func _ready() -> void:
+	hud.shop_closed.connect(_on_shop_closed)
 	current_level_root = get_node("LevelRoot")
 	_load_level(level)
 
@@ -39,10 +40,14 @@ func _on_exit_body_entered(body: Node2D) -> void:
 		
 		if enemies_node and enemies_node.get_child_count() == 0:
 			print("inamici morti")
-			level += 1
-			call_deferred("_load_level", level)
+			body.heal(20)
+			hud.open_shop()
 		else:
 			print("pe aici nu se trece")
+
+func _on_shop_closed() -> void:
+	level += 1
+	call_deferred("_load_level", level)
 
 func on_player_died() -> void:
 	# pauza pentru putin timp dupa ce mor 
@@ -57,4 +62,4 @@ func on_player_died() -> void:
 func _process(_delta: float) -> void:
 	var sword_label = hud.get_node_or_null("objective")
 	if sword_label:
-		sword_label.text = "Lovituri sabie: " + str(PlayerStats.sword_uses)
+		sword_label.text = "Lovituri: " + str(PlayerStats.sword_uses) + " | Coins: " + str(PlayerStats.coins) + " | Dmg: " + str(PlayerStats.sword_damage)

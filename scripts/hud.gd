@@ -1,5 +1,6 @@
 extends CanvasLayer
 
+signal shop_closed
 const HEART_SIZE: int = 20
 var player 
 const HEARTS_FULL = preload("res://asets/images/UI/ful_heart.png")
@@ -8,6 +9,7 @@ const HEARTS_EMPTY = preload("res://asets/images/UI/Empty_heart.png")
 
 @onready var fade_overlay: ColorRect = $FadeOverlay
 @onready var hearts_container: BoxContainer = $hearts
+@onready var shop_panel: Panel = $Shop_panel
 
 func set_player(p) -> void:
 	player = p
@@ -35,3 +37,23 @@ func fade(to_alpha: float) -> void:
 	var tween := create_tween()
 	tween.tween_property(fade_overlay, "modulate:a", to_alpha, 2.0)
 	await tween.finished
+
+
+func open_shop() -> void:
+	shop_panel.visible = true
+	get_tree().paused = true
+
+func _on_buttondamage_pressed() -> void:
+	if PlayerStats.coins >= 20:
+		PlayerStats.coins -= 20
+		PlayerStats.sword_damage += 25
+
+func _on_buttonhits_pressed() -> void:
+	if PlayerStats.coins >= 20:
+		PlayerStats.coins -= 20
+		PlayerStats.sword_uses += 5
+
+func _on_buttonnext_pressed() -> void:
+	shop_panel.visible = false
+	get_tree().paused = false
+	shop_closed.emit()

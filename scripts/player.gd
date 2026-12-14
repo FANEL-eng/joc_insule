@@ -110,7 +110,7 @@ func update_hitbox_offset() -> void:
 
 func _on_hitbox_body_entered(body: Node2D) -> void:
 	if is_atacking and body.name.begins_with("slime"):
-		body.take_damage(strenght, position)
+		body.take_damage(PlayerStats.sword_damage, position)
 	
 
 func heal(amount: int) -> void:

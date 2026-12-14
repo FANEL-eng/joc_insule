@@ -8,6 +8,7 @@ const KNOCKBACKFORCE: int = 100
 
 @export var strenght : int = 30
 @export var health: int = 100
+@export var coin_reward: int = 10
 var target = null
 var target_in_range: bool = false
 
@@ -55,6 +56,7 @@ func take_damage(damage: int, atacked_position: Vector2) -> void:
 
 func _die()-> void:
 	is_alive = false
+	PlayerStats.coins += coin_reward
 	animated_sprite_2d.play("die")
 	
 	takedamage_sound.pitch_scale = 0.5

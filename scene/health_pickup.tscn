@@ -1,0 +1,25 @@
+[gd_scene load_steps=5 format=3 uid="uid://bmc2mkh78rfy1"]
+
+[ext_resource type="Texture2D" uid="uid://de8t32qopov2w" path="res://asets/images/items/IconHeart.png" id="1_d54ww"]
+[ext_resource type="Script" path="res://scripts/health_pickup.gd" id="1_ffvbd"]
+[ext_resource type="AudioStream" uid="uid://0i3dlqxh33i3" path="res://asets/images/sounds/135936__bradwesson__collectcoin.wav" id="3_ry028"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_kdnar"]
+radius = 19.0263
+
+[node name="health_pickup" type="Area2D"]
+script = ExtResource("1_ffvbd")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0.5, 0)
+scale = Vector2(2.92857, 3)
+texture = ExtResource("1_d54ww")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -3)
+shape = SubResource("CircleShape2D_kdnar")
+
+[node name="colect sound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_ry028")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

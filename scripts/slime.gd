@@ -1,5 +1,6 @@
 extends CharacterBody2D
 
+const DROP_CHANGE: float = 0.3
 
 const SPEED: int = 100
 
@@ -9,6 +10,8 @@ const KNOCKBACKFORCE: int = 100
 @export var health: int = 100
 var target = null
 var target_in_range: bool = false
+
+var health_pickup_scene = preload("res://scene/health_pickup.tscn")
 
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 @onready var takedamage_sound: AudioStreamPlayer2D = $takedamage
@@ -61,6 +64,10 @@ func _die()-> void:
 	$hitbox/CollisionShape2D.set_deferred("disabled", true)
 	$Area2D/CollisionShape2D.set_deferred("disabled", true)
 	
+	# drop health pickup
+	if randf() <= DROP_CHANGE:
+		drop_item()
+	
 	await animated_sprite_2d.animation_finished
 	queue_free()
 	
@@ -93,3 +100,11 @@ func _on_hitbox_body_exited(body: Node2D) -> void:
 func _on_attack_timer_timeout() -> void:
 	if target and target_in_range:
 		target.take_damage(strenght)
+
+
+func drop_item() -> void:
+	var drop = health_pickup_scene.instantiate()
+	drop.position = position
+	var level_root = get_parent().get_parent()
+	var items_node = level_root.get_node("items")
+	items_node.call_deferred("add_child", drop)

@@ -1,8 +1,9 @@
-[gd_scene load_steps=4 format=3 uid="uid://bqpeyevignbsc"]
+[gd_scene load_steps=5 format=3 uid="uid://bqpeyevignbsc"]
 
 [ext_resource type="Script" path="res://scripts/main.gd" id="2_1yemh"]
 [ext_resource type="PackedScene" uid="uid://ur0vorsdy104" path="res://scene/levels/levelroot.tscn" id="3_5kap5"]
 [ext_resource type="PackedScene" uid="uid://h4u2n8dc1exy" path="res://scene/hud.tscn" id="3_xwbsx"]
+[ext_resource type="AudioStream" uid="uid://3jodx01jv0yh" path="res://asets/images/sounds/time_for_adventure.mp3" id="4_84tv4"]
 
 [node name="main" type="Node2D"]
 script = ExtResource("2_1yemh")
@@ -10,3 +11,8 @@ script = ExtResource("2_1yemh")
 [node name="LevelRoot" parent="." instance=ExtResource("3_5kap5")]
 
 [node name="HUD" parent="." instance=ExtResource("3_xwbsx")]
+
+[node name="Music" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_84tv4")
+volume_db = -10.0
+autoplay = true

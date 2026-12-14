@@ -113,6 +113,13 @@ func _on_hitbox_body_entered(body: Node2D) -> void:
 		body.take_damage(strenght, position)
 	
 
+func heal(amount: int) -> void:
+	health += amount
+	if health >= max_health:
+		health = max_health  
+	PlayerStats.health = health
+	emit_signal("health_changed", health)
+
 func take_damage(amounth: int) -> void:
 	if alive:
 		if damage_cooldown.time_left > 0:

@@ -211,3 +211,5 @@ metadata/_edit_group_ = true
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Exit"]
 position = Vector2(27.5, 6.75)
 shape = SubResource("RectangleShape2D_obb3s")
+
+[node name="items" type="Node2D" parent="."]

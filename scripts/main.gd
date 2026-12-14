@@ -33,12 +33,16 @@ func _setup_level(level_root: Node) -> void:
 		exit.body_entered.connect(_on_exit_body_entered)
 
 # semnale 
-
 func _on_exit_body_entered(body: Node2D) -> void:
 	if body.name == "Player":
-		print("afara")
-		level += 1
-		call_deferred("_load_level", level)
+		var enemies_node = current_level_root.get_node_or_null("enemies")
+		
+		if enemies_node and enemies_node.get_child_count() == 0:
+			print("inamici morti")
+			level += 1
+			call_deferred("_load_level", level)
+		else:
+			print("pe aici nu se trece")
 
 func on_player_died() -> void:
 	# pauza pentru putin timp dupa ce mor 
@@ -49,3 +53,8 @@ func on_player_died() -> void:
 	_load_level(level)
 	
 	await hud.fade(0.0)
+
+func _process(_delta: float) -> void:
+	var sword_label = hud.get_node_or_null("objective")
+	if sword_label:
+		sword_label.text = "Lovituri sabie: " + str(PlayerStats.sword_uses)

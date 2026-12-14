@@ -3,3 +3,23 @@
 [ext_resource type="PackedScene" uid="uid://ur0vorsdy104" path="res://scene/levels/levelroot.tscn" id="1_3s231"]
 
 [node name="LevelRoot" instance=ExtResource("1_3s231")]
+
+[node name="TileMapLaye_decoration" parent="." index="1"]
+position = Vector2(-0.25, 0)
+scale = Vector2(3.76942, 4.20053)
+
+[node name="Player" parent="." index="2"]
+position = Vector2(929.25, 811)
+
+[node name="Label" type="Label" parent="." index="5"]
+offset_left = 731.5
+offset_top = 858.5
+offset_right = 1135.5
+offset_bottom = 1087.5
+theme_override_colors/font_color = Color(0.109804, 0.745098, 0.145098, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 40
+text = "mowement  W A S D 
+atack = space
+o sa mori daca ramai
+ fara hituri"

@@ -5,8 +5,8 @@ const SPEED: int = 100
 
 const KNOCKBACKFORCE: int = 100
 
-var strenght : int = 30
-var health: int = 100
+@export var strenght : int = 30
+@export var health: int = 100
 var target = null
 var target_in_range: bool = false
 
@@ -58,8 +58,11 @@ func _die()-> void:
 	takedamage_sound.play()
 	# disable colision 
 	$CollisionShape2D.set_deferred("disabled", true)
-	
+	$hitbox/CollisionShape2D.set_deferred("disabled", true)
 	$Area2D/CollisionShape2D.set_deferred("disabled", true)
+	
+	await animated_sprite_2d.animation_finished
+	queue_free()
 	
 
 func _on_area_2d_body_entered(body: Node2D) -> void:

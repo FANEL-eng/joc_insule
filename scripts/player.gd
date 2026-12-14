@@ -15,7 +15,7 @@ var last_direction: Vector2 = Vector2.RIGHT
 var is_atacking : bool = false
 var hitbox_offset: Vector2
 var max_health:int 
-var health: int 
+@export var health: int 
 var strenght: int = 50
 
 
@@ -74,17 +74,24 @@ func play_animation(prefix:String, dir:Vector2) -> void:
 	elif dir.y>0:
 		animated_sprite_2d.play(prefix+"_down")
 
-func atack()->void:
+func atack() -> void:
+	if PlayerStats.sword_uses <= 0:
+		return
+		
+	PlayerStats.sword_uses -= 1
 	is_atacking = true
 	hitbox.monitoring = true
 	swingsword.play()
-	play_animation("atack",last_direction)
+	play_animation("atack", last_direction)
+
 	
 
 
 func _on_animated_sprite_2d_animation_finished() -> void:
 	if is_atacking:
 		is_atacking = false
+	if PlayerStats.sword_uses <= 0 and alive:
+		die()
 
 func update_hitbox_offset() -> void:
 	var x := hitbox_offset.x

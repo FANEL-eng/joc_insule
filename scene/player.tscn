@@ -431,6 +431,7 @@ size = Vector2(18.25, 20)
 [node name="Player" type="CharacterBody2D"]
 scale = Vector2(4, 4)
 script = ExtResource("1_18pod")
+health = 150
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 scale = Vector2(0.987375, 1)
